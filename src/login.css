@@ -1,0 +1,24 @@
+.lg{min-height:100vh;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:16px;line-height:1.5}
+.lg-brand{background:#102C27;color:#fff;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.lg-logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+.lg-logo svg{width:34px;height:34px}
+.lg-pic{width:100%;max-width:520px;align-self:center}
+.lg-pic text{font:600 15px 'DM Sans',sans-serif}
+.lg-brand h1{font-size:clamp(32px,4vw,48px);line-height:1.05}
+.lg-brand p{color:#AED0BF;margin-top:14px}
+.lg-sign{display:grid;place-items:center;padding:clamp(24px,4vw,56px) 16px;background:#fff}
+.lg-sign>div{width:100%;max-width:420px;display:grid;gap:18px}
+.lg-sign h2{font-size:28px}
+.lg-sign form{display:grid;gap:16px}
+.lg-sign label{font-weight:500;font-size:14px}
+.lg-sign input{display:block;width:100%;min-height:46px;margin-top:6px;padding:0 14px;border:1px solid #DCE6DF;border-radius:10px;background:#EEF4EF;font:inherit}
+.lg-sign button{min-height:44px;border:1px solid #DCE6DF;border-radius:10px;background:#fff;font:600 16px 'DM Sans',sans-serif;color:#122B25;cursor:pointer}
+.lg-sign .lg-go{background:#245E47;border-color:#245E47;color:#fff}
+.lg-accounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lg-accounts button{text-align:left;padding:10px 14px}
+.lg-accounts button:hover{background:#DDF5E6;border-color:#245E47}
+.lg-accounts span{display:block;font-weight:400;font-size:13px;color:#4E655D}
+.lg-muted{color:#4E655D;font-size:14px}
+.lg-error{color:#912F22;background:#FBE8E4;border-radius:10px;padding:10px 14px;font-size:14px}
+.lg :focus-visible{outline:3px solid #79BB9B;outline-offset:2px}
+@media(max-width:680px){.lg{grid-template-columns:minmax(0,1fr)}.lg-pic{display:none}}
