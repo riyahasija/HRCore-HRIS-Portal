@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
+import HRApp from "./Components/HR/HRApp.jsx";
 const COUNT = 121; // the number of your last frame
 const src = (i) => `/frames/frame_${String(i + 1).padStart(3, "0")}.webp`;
 

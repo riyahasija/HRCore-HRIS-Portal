@@ -1,29 +1,31 @@
 import { useState } from "react";
 import "./login.css";
 
-// Sample accounts only. The backend will check real accounts and roles.
+// Demo accounts only. The backend will check real usernames, passwords and roles.
+const DEMO_PASSWORD = "demo123";
 const accounts = [
-  { role: "HR", name: "Asha Rao", email: "asha@example.com" },
-  { role: "Manager", name: "Daniel Cole", email: "daniel@example.com" },
-  { role: "Employee", name: "Maya Chen", email: "maya@example.com" },
+  { role: "HR", name: "Asha Rao", username: "asha" },
+  { role: "Manager", name: "Daniel Cole", username: "daniel" },
+  { role: "Employee", name: "Maya Chen", username: "maya" },
 ];
 
-const ready = ["Employee"];
+const ready = ["HR", "Employee"];
 
 export default function Login({ onSignIn }) {
-  const [email, setEmail] = useState("maya@example.com");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const signIn = (address) => {
-    const account = accounts.find((a) => a.email === address.trim().toLowerCase());
-    if (!account) return setError("No account uses that email. Choose a sample account below.");
+  const signIn = (name, secret) => {
+    const account = accounts.find((a) => a.username === name.trim().toLowerCase());
+    if (!account || secret !== DEMO_PASSWORD) return setError("Wrong username or password.");
     if (!ready.includes(account.role)) return setError(`The ${account.role} pages are not ready yet.`);
     onSignIn(account.role);
   };
 
   const submit = (event) => {
     event.preventDefault();
-    signIn(email);
+    signIn(username, password);
   };
 
   return (
@@ -51,26 +53,26 @@ export default function Login({ onSignIn }) {
         <div>
           <div>
             <h2>Sign in</h2>
-            <p className="lg-muted">Use your work email to continue.</p>
+            <p className="lg-muted">Enter your username and password.</p>
           </div>
           <form onSubmit={submit}>
             <label>
-              Work email
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              Username
+              <input type="text" required autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
             </label>
             <label>
               Password
-              <input type="password" autoComplete="off" placeholder="Leave blank in this prototype" />
+              <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
             </label>
             {error && <p className="lg-error" role="alert">{error}</p>}
             <button className="lg-go">Sign in</button>
           </form>
-          <p className="lg-muted">Sample accounts: choose one to try its role</p>
+          <p className="lg-muted">Demo accounts: the password is {DEMO_PASSWORD}</p>
           <div className="lg-accounts">
             {accounts.map((a) => (
-              <button type="button" key={a.role} onClick={() => signIn(a.email)}>
+              <button type="button" key={a.role} onClick={() => signIn(a.username, DEMO_PASSWORD)}>
                 {a.role}
-                <span>{a.name}</span>
+                <span>{a.username}</span>
               </button>
             ))}
           </div>

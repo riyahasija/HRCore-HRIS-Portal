@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./style.css";
 import ScrollHero from "./ScrollHero.jsx";
 import Login from "./Login.jsx";
+import HRApp from "./Components/HR/HRApp.jsx";
 
 const links = {
  "dashboard": "dashboard",
@@ -729,7 +730,7 @@ export default function App() {
 
   const signIn = (newRole) => {
     sessionStorage.setItem("role", newRole);
-    window.location.hash = "dashboard";
+    window.location.hash = newRole === "HR" ? "hr-operations" : "dashboard";
     setRole(newRole);
     window.scrollTo(0, 0);
   };
@@ -740,6 +741,15 @@ export default function App() {
     setRole(null);
     window.scrollTo(0, 0);
   };
+
+  if (role === "HR") {
+    return (
+      <>
+        <button className="signout floating" onClick={signOut}>Sign out</button>
+        <HRApp />
+      </>
+    );
+  }
 
   if (role !== "Employee") return <Login onSignIn={signIn} />;
 
