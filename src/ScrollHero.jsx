@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import HRApp from "./Components/HR/HRApp.jsx";
+import { getName, getGreeting } from "./user.js";
 const COUNT = 121; // the number of your last frame
 const src = (i) => `/frames/frame_${String(i + 1).padStart(3, "0")}.webp`;
 
@@ -17,8 +17,6 @@ export default function ScrollHero() {
   const canvas = useRef(null);
   const [progress, setProgress] = useState(0);
   const [missing, setMissing] = useState(false);
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
   useEffect(() => {
     let request;
@@ -66,7 +64,7 @@ export default function ScrollHero() {
         <canvas ref={canvas} />
         <div className="hero-overlay">
           <div>
-            <h1>{greeting}, Maya</h1>
+            <h1>{getGreeting()}, {getName()}</h1>
             <p>{progress < 0.5 ? "Scroll to start your day." : "Where would you like to go?"}</p>
             {missing && <p>Frames not found. Check the public/frames folder.</p>}
           </div>

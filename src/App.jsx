@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./style.css";
 import ScrollHero from "./ScrollHero.jsx";
 import Login from "./Login.jsx";
-import HRApp from "./Components/HR/HRApp.jsx";
+import { getName } from "./user.js";
+import HRApp from "./components/hr/HRApp.jsx";
+import ManagerApp from "./components/manager/ManagerApp.jsx";
+import { HRModel, useTilt } from "./components/hr/HR3D.jsx";
+import EmployeeAI from "./EmployeeAI.jsx";
 
 const links = {
  "dashboard": "dashboard",
@@ -25,13 +29,26 @@ const links = {
  "employee": "dashboard",
  "open time off": "leave",
  "open expenses": "expenses",
- "open payslips": "payslips"
+ "open payslips": "payslips",
+ "new claim": "new-expense",
+ "submit claim": "claim-submitted",
+ "edit request": "new-leave",
+ "view payslip": "payslip-preview",
+ "view payslips": "payslips",
+ "view my leave": "leave",
+ "back to my leave": "leave",
+ "back to my expenses": "expenses",
+ "back to payslips": "payslips"
 };
 
 function Dashboard() {
   return (
     <>
-<div className={""} style={{ left: "0px", top: "0px", width: "1204px", height: "940px" }}><div className={""} style={{ left: "0px", top: "-121px", width: "1204px", height: "642px" }}><div className={""} style={{ left: "32px", top: "145px", width: "1140px", height: "121px" }}><div className={"card"} style={{ left: "0px", top: "0px", width: "370.667px", height: "121px" }}><div className={"t "} style={{ left: "21px", top: "21px", width: "334.667px", height: "15px", fontSize: "12px", fontWeight: "500" }}>{"CASUAL LEFT"}</div>
+<div className={""} style={{ left: "0px", top: "0px", width: "1204px", height: "940px" }}><div className={""} style={{ left: "0px", top: "0px", width: "1204px", height: "642px" }}><div className={"t brand"} style={{ left: "32px", top: "25px", width: "191px", height: "15px", fontSize: "12px", fontWeight: "500" }}>{"WORKSYNC / EMPLOYEE PORTAL"}</div>
+<div className={""} style={{ left: "32px", top: "57px", width: "1140px", height: "71px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "1146px", height: "46px", fontSize: "36px", fontWeight: "700" }}>{"Your work at a glance"}</div>
+<div className={"t "} style={{ left: "0px", top: "52px", width: "1146px", height: "19px", fontSize: "13px", fontWeight: "500" }}>{"Check your leave, expenses, and pay."}</div>
+</div>
+<div className={""} style={{ left: "32px", top: "145px", width: "1140px", height: "121px" }}><div className={"card"} style={{ left: "0px", top: "0px", width: "370.667px", height: "121px" }}><div className={"t "} style={{ left: "21px", top: "21px", width: "334.667px", height: "15px", fontSize: "12px", fontWeight: "500" }}>{"CASUAL LEFT"}</div>
 <div className={"t "} style={{ left: "21px", top: "41px", width: "334.667px", height: "37px", fontSize: "29px", fontWeight: "700" }}>{"6 days"}</div>
 <div className={"t "} style={{ left: "21px", top: "83px", width: "334.667px", height: "17px", fontSize: "12px", fontWeight: "400" }}>{"Of 10 allocated"}</div>
 </div>
@@ -239,7 +256,7 @@ function LeaveSubmitted() {
 <div className={"card"} style={{ left: "32px", top: "208px", width: "1140px", height: "217px" }}><div className={"t "} style={{ left: "21px", top: "21px", width: "125px", height: "25px", fontSize: "18px", fontWeight: "600" }}>{"Approval trail"}</div>
 <div className={""} style={{ left: "21px", top: "59px", width: "1098px", height: "37px" }}><div className={"btn primary"} style={{ left: "0px", top: "5px", width: "25px", height: "27px" }} data-go={"01"} role={"button"} tabIndex={"0"}><div className={"t "} style={{ left: "6px", top: "6px", width: "19px", height: "15px", fontSize: "12px", fontWeight: "400" }}>{"01"}</div>
 </div>
-<div className={""} style={{ left: "35px", top: "0px", width: "1063px", height: "37px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "1069px", height: "18px", fontSize: "13px", fontWeight: "500" }}>{"Submitted · Maya Chen"}</div>
+<div className={""} style={{ left: "35px", top: "0px", width: "1063px", height: "37px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "1069px", height: "18px", fontSize: "13px", fontWeight: "500" }}>{`Submitted · ${getName()}`}</div>
 <div className={"t "} style={{ left: "0px", top: "20px", width: "1069px", height: "17px", fontSize: "12px", fontWeight: "400" }}>{"11 Jan 2027, 09:14 IST · Pending"}</div>
 </div>
 </div>
@@ -391,7 +408,7 @@ function ClaimSubmitted() {
 <div className={"card"} style={{ left: "32px", top: "208px", width: "1140px", height: "217px" }}><div className={"t "} style={{ left: "21px", top: "21px", width: "132px", height: "25px", fontSize: "18px", fontWeight: "600" }}>{"Claim timeline"}</div>
 <div className={""} style={{ left: "21px", top: "59px", width: "1098px", height: "37px" }}><div className={"btn primary"} style={{ left: "0px", top: "5px", width: "25px", height: "27px" }} data-go={"01"} role={"button"} tabIndex={"0"}><div className={"t "} style={{ left: "6px", top: "6px", width: "19px", height: "15px", fontSize: "12px", fontWeight: "400" }}>{"01"}</div>
 </div>
-<div className={""} style={{ left: "35px", top: "0px", width: "1063px", height: "37px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "1069px", height: "18px", fontSize: "13px", fontWeight: "500" }}>{"Submitted · Maya Chen"}</div>
+<div className={""} style={{ left: "35px", top: "0px", width: "1063px", height: "37px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "1069px", height: "18px", fontSize: "13px", fontWeight: "500" }}>{`Submitted · ${getName()}`}</div>
 <div className={"t "} style={{ left: "0px", top: "20px", width: "1069px", height: "17px", fontSize: "12px", fontWeight: "400" }}>{"11 Jan 2027, 09:30 IST"}</div>
 </div>
 </div>
@@ -485,7 +502,7 @@ function PayslipPreview() {
     <>
 <div className={""} style={{ left: "0px", top: "0px", width: "1204px", height: "940px" }}><div className={""} style={{ left: "0px", top: "0px", width: "1204px", height: "776px" }}><div className={"t brand"} style={{ left: "32px", top: "25px", width: "191px", height: "15px", fontSize: "12px", fontWeight: "500" }}>{"WORKSYNC / EMPLOYEE PORTAL"}</div>
 <div className={""} style={{ left: "32px", top: "57px", width: "1140px", height: "71px" }}><div className={""} style={{ left: "0px", top: "0px", width: "1140px", height: "71px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "1146px", height: "46px", fontSize: "36px", fontWeight: "700" }}>{"November 2026 payslip"}</div>
-<div className={"t "} style={{ left: "0px", top: "52px", width: "1146px", height: "19px", fontSize: "13px", fontWeight: "500" }}>{"Personal payroll statement · Maya Chen · EMP-0142"}</div>
+<div className={"t "} style={{ left: "0px", top: "52px", width: "1146px", height: "19px", fontSize: "13px", fontWeight: "500" }}>{`Personal payroll statement · ${getName()} · EMP-0142`}</div>
 </div>
 </div>
 <div className={"card"} style={{ left: "32px", top: "145px", width: "1140px", height: "540px" }}><div className={"t "} style={{ left: "21px", top: "21px", width: "317px", height: "25px", fontSize: "18px", fontWeight: "600" }}>{"Northstar Studio / Monthly payslip"}</div>
@@ -496,7 +513,7 @@ function PayslipPreview() {
 </div>
 <div className={""} style={{ left: "21px", top: "105px", width: "1098px", height: "36px" }}><div className={""} style={{ left: "9px", top: "9px", width: "535px", height: "18px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "541px", height: "18px", fontSize: "13px", fontWeight: "500" }}>{"Employee"}</div>
 </div>
-<div className={""} style={{ left: "554px", top: "9px", width: "535px", height: "18px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "541px", height: "18px", fontSize: "13px", fontWeight: "500" }}>{"Maya Chen · EMP-0142"}</div>
+<div className={""} style={{ left: "554px", top: "9px", width: "535px", height: "18px" }}><div className={"t "} style={{ left: "0px", top: "0px", width: "541px", height: "18px", fontSize: "13px", fontWeight: "500" }}>{`${getName()} · EMP-0142`}</div>
 </div>
 </div>
 <div className={"rule"} style={{ left: "21px", top: "154px", width: "1098px", height: "1px" }}></div>
@@ -642,7 +659,7 @@ function Notifications() {
 }
 
 const pages = {
-  "dashboard": { Page: Dashboard, width: 1204, height: 545 },
+  "dashboard": { Page: Dashboard, width: 1204, height: 666 },
   "leave": { Page: Leave, width: 1204, height: 654 },
   "new-leave": { Page: NewLeave, width: 1204, height: 532 },
   "leave-blocked": { Page: LeaveBlocked, width: 1204, height: 530 },
@@ -687,9 +704,34 @@ function Header({ current, onSignOut }) {
         ))}
       </nav>
       <span>
-        Maya Chen <button className="signout" onClick={onSignOut}>Sign out</button>
+        {getName()} <button className="signout" onClick={onSignOut}>Sign out</button>
       </span>
     </header>
+  );
+}
+
+// Adds the 3D effects from components/hr/HR3D.jsx to the employee pages
+function Employee3D({ children }) {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useTilt(ref);
+
+  // Start the animations when the content scrolls into view
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSeen(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "0px 0px -20% 0px" });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="hr3d emp3d" ref={ref}>
+      <div key={String(seen)} style={{ opacity: seen ? 1 : 0 }}>{children}</div>
+    </div>
   );
 }
 
@@ -700,7 +742,7 @@ const readHash = () => {
 
 export default function App() {
   const [id, setId] = useState(readHash);
-  const [role, setRole] = useState(() => sessionStorage.getItem("role"));
+  const [role, setRole] = useState(() => (getName() ? sessionStorage.getItem("role") : null));
   const [viewport, setViewport] = useState(document.documentElement.clientWidth);
 
   useEffect(() => {
@@ -728,15 +770,18 @@ export default function App() {
     if (target) window.location.hash = target;
   };
 
-  const signIn = (newRole) => {
+  const signIn = (newRole, name) => {
+    sessionStorage.setItem("name", name);
     sessionStorage.setItem("role", newRole);
-    window.location.hash = newRole === "HR" ? "hr-operations" : "dashboard";
+    const home = { HR: "hr-operations", Manager: "mgr-team-overview", Employee: "dashboard" };
+    window.location.hash = home[newRole];
     setRole(newRole);
     window.scrollTo(0, 0);
   };
 
   const signOut = () => {
     sessionStorage.removeItem("role");
+    sessionStorage.removeItem("name");
     window.location.hash = "";
     setRole(null);
     window.scrollTo(0, 0);
@@ -747,6 +792,17 @@ export default function App() {
       <>
         <button className="signout floating" onClick={signOut}>Sign out</button>
         <HRApp />
+        <EmployeeAI />
+      </>
+    );
+  }
+
+  if (role === "Manager") {
+    return (
+      <>
+        <button className="signout floating" onClick={signOut}>Sign out</button>
+        <ManagerApp />
+        <EmployeeAI />
       </>
     );
   }
@@ -758,6 +814,7 @@ export default function App() {
     {id === "dashboard" && <button className="signout floating" onClick={signOut}>Sign out</button>}
     {id === "dashboard" && <ScrollHero />}
     {id !== "dashboard" && <Header current={id} onSignOut={signOut} />}
+    <Employee3D key={id === "dashboard" ? "overview" : "pages"}>
     <div style={{ height: height * scale, overflow: "hidden" }}>
       <main
         className="page"
@@ -765,9 +822,12 @@ export default function App() {
         onClick={go}
         onKeyDown={(e) => e.key === "Enter" && go(e)}
       >
+        <HRModel page={id} />
         <Page />
       </main>
     </div>
+    </Employee3D>
+    <EmployeeAI key={id} />
     </>
   );
 }

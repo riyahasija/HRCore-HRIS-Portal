@@ -2,14 +2,19 @@ import { useState } from "react";
 import "./login.css";
 
 // Demo accounts only. The backend will check real usernames, passwords and roles.
-const DEMO_PASSWORD = "demo123";
 const accounts = [
-  { role: "HR", name: "Asha Rao", username: "asha" },
-  { role: "Manager", name: "Daniel Cole", username: "daniel" },
-  { role: "Employee", name: "Maya Chen", username: "maya" },
+  { role: "HR", username: "asha", password: "hr123" },
+  { role: "Manager", username: "daniel", password: "manager123" },
+  { role: "Employee", username: "maya", password: "emp123" },
+  { role: "Employee", username: "teesha", password: "emp123" },
 ];
 
-const ready = ["HR", "Employee"];
+// One button per role on the login page.
+const roleButtons = accounts.filter((a, i) => accounts.findIndex((b) => b.role === a.role) === i);
+
+const ready = ["HR", "Manager", "Employee"];
+
+const toName = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export default function Login({ onSignIn }) {
   const [username, setUsername] = useState("");
@@ -18,9 +23,9 @@ export default function Login({ onSignIn }) {
 
   const signIn = (name, secret) => {
     const account = accounts.find((a) => a.username === name.trim().toLowerCase());
-    if (!account || secret !== DEMO_PASSWORD) return setError("Wrong username or password.");
+    if (!account || secret !== account.password) return setError("Wrong username or password.");
     if (!ready.includes(account.role)) return setError(`The ${account.role} pages are not ready yet.`);
-    onSignIn(account.role);
+    onSignIn(account.role, toName(account.username));
   };
 
   const submit = (event) => {
@@ -67,12 +72,10 @@ export default function Login({ onSignIn }) {
             {error && <p className="lg-error" role="alert">{error}</p>}
             <button className="lg-go">Sign in</button>
           </form>
-          <p className="lg-muted">Demo accounts: the password is {DEMO_PASSWORD}</p>
           <div className="lg-accounts">
-            {accounts.map((a) => (
-              <button type="button" key={a.role} onClick={() => signIn(a.username, DEMO_PASSWORD)}>
+            {roleButtons.map((a) => (
+              <button type="button" key={a.role} onClick={() => { setUsername(a.username); setPassword(""); setError(""); }}>
                 {a.role}
-                <span>{a.username}</span>
               </button>
             ))}
           </div>
