@@ -792,7 +792,7 @@ export default function App() {
       <>
         <button className="signout floating" onClick={signOut}>Sign out</button>
         <HRApp />
-        <EmployeeAI />
+        <EmployeeAI role="HR" />
       </>
     );
   }
@@ -802,7 +802,7 @@ export default function App() {
       <>
         <button className="signout floating" onClick={signOut}>Sign out</button>
         <ManagerApp />
-        <EmployeeAI />
+        <EmployeeAI role="Manager" />
       </>
     );
   }
@@ -827,7 +827,7 @@ export default function App() {
       </main>
     </div>
     </Employee3D>
-    <EmployeeAI key={id} />
+    <EmployeeAI key={id} role="Employee" />
     </>
   );
 }

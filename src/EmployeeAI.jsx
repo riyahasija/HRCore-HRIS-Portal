@@ -10,12 +10,22 @@ const robot = (
   </>
 );
 
-const options = [
-  { id: "leave-planner", name: "Leave Planner", note: "Find the best days to take off" },
-  { id: "personal-growth", name: "Personal Growth", note: "Plan your skills and goals" },
-];
+// What the menu offers each role
+const optionsFor = {
+  Employee: [
+    { id: "leave-planner", name: "Leave Planner", note: "Find the best days to take off" },
+    { id: "personal-growth", name: "Personal Growth", note: "Plan your skills and goals" },
+  ],
+  Manager: [
+    { id: "performance-review", name: "Performance Review Assistant", note: "Prepare reviews for your team" },
+  ],
+  HR: [
+    { id: "resume-matching", name: "AI Resume & Skill Matching", note: "Match candidates to open roles" },
+  ],
+};
 
-export default function EmployeeAI() {
+export default function EmployeeAI({ role }) {
+  const options = optionsFor[role];
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
   const [open, setOpen] = useState(false);
